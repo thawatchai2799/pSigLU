@@ -1,0 +1,9 @@
+pair,kind,weighted_by,mean_abs_diff_f1,mean_abs_diff_f2,mean_abs_f2_a,mean_abs_f2_b
+pSigLU_2 vs LapLU_1/2,matched curvature f''(0) = 2 (tail differs),pSigLU_2,0.046858113,0.09814187,0.5178626,0.59775347
+pSigLU_2 vs LapLU_1/2,matched curvature f''(0) = 2 (tail differs),LapLU_1/2,0.047602367,0.09804121,0.5202979,0.5998481
+"pSigLU_2,2 vs LapLU_1",matched curvature f''(0) = 1 (tail differs),"pSigLU_2,2",0.04057269,0.059338134,0.3606887,0.41511822
+"pSigLU_2,2 vs LapLU_1",matched curvature f''(0) = 1 (tail differs),LapLU_1,0.040343326,0.0616501,0.3854446,0.442561
+"pSigLU_2 vs pSigLU_2,2",same power-law tail (curvature differs),pSigLU_2,0.085175954,0.17852093,0.5178626,0.41483724
+"pSigLU_2 vs pSigLU_2,2",same power-law tail (curvature differs),"pSigLU_2,2",0.07843641,0.15654431,0.43792918,0.3606887
+LapLU_1/2 vs LapLU_1,same exponential tail (curvature differs),LapLU_1/2,0.101008914,0.24732749,0.5998481,0.48044148
+LapLU_1/2 vs LapLU_1,same exponential tail (curvature differs),LapLU_1,0.095133245,0.23513019,0.54561687,0.442561

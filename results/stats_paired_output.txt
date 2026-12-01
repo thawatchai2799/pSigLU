@@ -1,0 +1,151 @@
+====================================================================================================
+TABLE 6  pSigLU (p = 2) against each baseline, compact networks: paired t-test, Holm across 30 tests
+  mnist         LapLU +0.02 (0.598)  ReLU +0.02 (0.363)  GELU -0.05 (0.163)  Swish -0.04 (0.227)  ELU -0.04 (0.156)
+  fashionmnist  LapLU -0.02 (0.626)  ReLU +0.03 (0.643)  GELU -0.06 (0.201)  Swish -0.02 (0.689)  ELU -0.06 (0.401)
+  svhn          LapLU -0.02 (0.553)  ReLU +0.23 (<0.001)++  GELU +0.02 (0.383)  Swish -0.03 (0.367)  ELU +0.23 (<0.001)++
+  cifar10       LapLU -0.07 (0.298)  ReLU +0.50 (<0.001)++  GELU +0.07 (0.413)  Swish -0.18 (0.021)  ELU +0.10 (0.175)
+  cifar100      LapLU +0.22 (0.072)  ReLU +2.22 (<0.001)++  GELU +0.28 (0.002)  Swish +0.10 (0.115)  ELU -1.07 (<0.001)++
+  tinyimagenet  LapLU +0.27 (0.137)  ReLU +0.44 (0.064)  GELU +0.23 (0.124)  Swish +0.29 (0.017)  ELU -1.68 (<0.001)++
+====================================================================================================
+TABLE 7  ResNet-18: paired t-test pSigLU - baseline, Holm across 10 tests
+  cifar10   LapLU +0.20 (0.015)++  ReLU -0.07 (0.300)  GELU +0.26 (<0.001)++  Swish +0.87 (<0.001)++  ELU +2.51 (<0.001)++
+  cifar100  LapLU +0.48 (<0.001)++  ReLU +0.42 (<0.001)++  GELU +0.22 (0.037)  Swish +1.33 (<0.001)++  ELU +3.49 (<0.001)++
+====================================================================================================
+TABLE 8  Sobolev gradient-matching MSE: Wilcoxon signed-rank vs pSigLU, Holm within each baseline column (15 tests)
+  lam=0.1  sin1d     LapLU x2.21 (0.642)  ReLU x1870.00 (<0.001)*  GELU x2.34 (0.295)  Swish x4.05 (0.019)  ELU x20.18 (<0.001)*
+  lam=0.1  gauss1d   LapLU x0.95 (0.053)  ReLU x199.85 (<0.001)*  GELU x0.60 (1.000)  Swish x0.55 (0.427)  ELU x5.80 (0.001)*
+  lam=0.1  sincos2d  LapLU x0.69 (<0.001)*  ReLU x32.56 (<0.001)*  GELU x0.23 (<0.001)*  Swish x0.43 (<0.001)*  ELU x8.35 (<0.001)*
+  lam=0.3  sin1d     LapLU x0.90 (0.546)  ReLU x554.23 (<0.001)*  GELU x0.42 (0.867)  Swish x1.35 (0.444)  ELU x0.69 (0.006)*
+  lam=0.3  gauss1d   LapLU x0.89 (0.916)  ReLU x528.72 (<0.001)*  GELU x0.83 (0.829)  Swish x0.44 (0.916)  ELU x15.78 (0.006)*
+  lam=0.3  sincos2d  LapLU x0.58 (<0.001)*  ReLU x65.76 (<0.001)*  GELU x0.21 (<0.001)*  Swish x0.30 (<0.001)*  ELU x5.28 (<0.001)*
+  lam=1    sin1d     LapLU x0.48 (0.948)  ReLU x2230.53 (<0.001)*  GELU x0.67 (0.717)  Swish x0.56 (0.673)  ELU x2.24 (0.108)
+  lam=1    gauss1d   LapLU x2.06 (0.236)  ReLU x3142.65 (<0.001)*  GELU x1.00 (0.878)  Swish x0.35 (0.343)  ELU x8.35 (0.047)
+  lam=1    sincos2d  LapLU x0.55 (<0.001)*  ReLU x170.40 (<0.001)*  GELU x0.19 (<0.001)*  Swish x0.24 (<0.001)*  ELU x4.19 (<0.001)*
+  lam=3    sin1d     LapLU x1.18 (0.828)  ReLU x7245.36 (<0.001)*  GELU x0.46 (0.433)  Swish x0.79 (0.198)  ELU x2.86 (0.093)
+  lam=3    gauss1d   LapLU x3.30 (0.072)  ReLU x19842.00 (<0.001)*  GELU x1.20 (1.000)  Swish x5.60 (0.271)  ELU x9.00 (0.002)*
+  lam=3    sincos2d  LapLU x0.61 (0.012)  ReLU x426.13 (<0.001)*  GELU x0.14 (<0.001)*  Swish x0.22 (<0.001)*  ELU x3.58 (<0.001)*
+  lam=10   sin1d     LapLU x2.07 (0.163)  ReLU x9438.21 (<0.001)*  GELU x1.84 (0.681)  Swish x3.42 (0.444)  ELU x12.85 (0.057)
+  lam=10   gauss1d   LapLU x0.85 (0.798)  ReLU x4501.88 (<0.001)*  GELU x3.45 (0.075)  Swish x1.55 (0.721)  ELU x6.48 (0.066)
+  lam=10   sincos2d  LapLU x0.60 (0.004)*  ReLU x606.53 (<0.001)*  GELU x0.30 (<0.001)*  Swish x0.25 (<0.001)*  ELU x3.93 (<0.001)*
+====================================================================================================
+TABLE 9  Eikonal circle: Wilcoxon signed-rank vs pSigLU, Holm across the 15 tests of the table
+  sdf_mae      LapLU x1.44 (0.002)*  ReLU x4.37 (0.002)*  GELU x1.14 (0.275)  Swish x1.54 (0.002)*  ELU x1.54 (0.002)*
+  eikonal_res  LapLU x2.54 (0.002)*  ReLU x2.83 (0.002)*  GELU x2.78 (0.002)*  Swish x3.82 (0.002)*  ELU x1.03 (0.432)
+  surface_err  LapLU x1.13 (0.232)  ReLU x8.81 (0.002)*  GELU x1.05 (0.557)  Swish x1.83 (0.010)  ELU x0.73 (0.084)
+====================================================================================================
+TABLE 10  Eikonal roundedbox: Wilcoxon signed-rank vs pSigLU, Holm across the 15 tests of the table
+  sdf_mae      LapLU x1.34 (0.027)  ReLU x3.38 (0.002)*  GELU x1.32 (0.027)  Swish x1.92 (0.004)*  ELU x1.65 (0.002)*
+  eikonal_res  LapLU x1.36 (0.002)*  ReLU x3.43 (0.002)*  GELU x1.61 (0.002)*  Swish x2.01 (0.002)*  ELU x1.35 (0.002)*
+  surface_err  LapLU x1.46 (0.027)  ReLU x7.50 (0.002)*  GELU x1.62 (0.014)  Swish x2.87 (0.002)*  ELU x2.11 (0.002)*
+====================================================================================================
+TABLE 13  tail x curvature, Eikonal columns: Wilcoxon signed-rank, Holm across 16 tests (one job per shape)
+  circle     sdf_mae      pSigLU vs pSigLU_2,2       curvature, power-law pair    ratio 0.637  p 0.002  Holm 0.031 *
+  circle     sdf_mae      LapLU_1/2 vs LapLU         curvature, exponential pair  ratio 0.617  p 0.002  Holm 0.031 *
+  circle     sdf_mae      pSigLU vs LapLU_1/2        tail, f''(0) = 2             ratio 1.128  p 0.084  Holm 0.672 
+  circle     sdf_mae      pSigLU_2,2 vs LapLU        tail, f''(0) = 1             ratio 1.093  p 0.232  Holm 1.000 
+  circle     eikonal_res  pSigLU vs pSigLU_2,2       curvature, power-law pair    ratio 0.459  p 0.002  Holm 0.031 *
+  circle     eikonal_res  LapLU_1/2 vs LapLU         curvature, exponential pair  ratio 0.412  p 0.002  Holm 0.031 *
+  circle     eikonal_res  pSigLU vs LapLU_1/2        tail, f''(0) = 2             ratio 0.953  p 0.770  Holm 1.000 
+  circle     eikonal_res  pSigLU_2,2 vs LapLU        tail, f''(0) = 1             ratio 0.855  p 0.232  Holm 1.000 
+  roundedbox sdf_mae      pSigLU vs pSigLU_2,2       curvature, power-law pair    ratio 0.680  p 0.010  Holm 0.088 
+  roundedbox sdf_mae      LapLU_1/2 vs LapLU         curvature, exponential pair  ratio 0.620  p 0.002  Holm 0.031 *
+  roundedbox sdf_mae      pSigLU vs LapLU_1/2        tail, f''(0) = 2             ratio 1.204  p 0.131  Holm 0.916 
+  roundedbox sdf_mae      pSigLU_2,2 vs LapLU        tail, f''(0) = 1             ratio 1.098  p 0.275  Holm 1.000 
+  roundedbox eikonal_res  pSigLU vs pSigLU_2,2       curvature, power-law pair    ratio 0.705  p 0.002  Holm 0.031 *
+  roundedbox eikonal_res  LapLU_1/2 vs LapLU         curvature, exponential pair  ratio 0.691  p 0.002  Holm 0.031 *
+  roundedbox eikonal_res  pSigLU vs LapLU_1/2        tail, f''(0) = 2             ratio 1.064  p 0.232  Holm 1.000 
+  roundedbox eikonal_res  pSigLU_2,2 vs LapLU        tail, f''(0) = 1             ratio 1.043  p 0.375  Holm 1.000 
+TABLE 13  ResNet-18 columns: Welch t-test across jobs, Holm across the 4 curvature tests
+  cifar10   pSigLU vs LapLU_1/2        tail, f''(0) = 2   delta -0.19 pp (tail difference, within the cross-job resolution, not tested)
+  cifar10   pSigLU_2,2 vs LapLU        tail, f''(0) = 1   delta -0.28 pp (tail difference, within the cross-job resolution, not tested)
+  cifar100  pSigLU vs LapLU_1/2        tail, f''(0) = 2   delta -0.33 pp (tail difference, within the cross-job resolution, not tested)
+  cifar100  pSigLU_2,2 vs LapLU        tail, f''(0) = 1   delta -0.16 pp (tail difference, within the cross-job resolution, not tested)
+  cifar10   pSigLU vs pSigLU_2,2       power-law pair     delta +0.48 pp  Welch p <0.001  Holm <0.001 ++
+  cifar10   LapLU_1/2 vs LapLU         exponential pair   delta +0.40 pp  Welch p <0.001  Holm <0.001 ++
+  cifar100  pSigLU vs pSigLU_2,2       power-law pair     delta +0.64 pp  Welch p <0.001  Holm <0.001 ++
+  cifar100  LapLU_1/2 vs LapLU         exponential pair   delta +0.81 pp  Welch p <0.001  Holm <0.001 ++
+====================================================================================================
+TABLE 14  tail x curvature, compact network: paired t-test, Holm across 8 tests; main effects with the seed as block
+  cifar10   pSigLU_2,2 vs pSigLU         curvature, power-law pair    delta +0.18 pp  p 0.045  Holm 0.101 
+  cifar10   LapLU vs LapLU_1/2           curvature, exponential pair  delta +0.23 pp  p 0.005  Holm 0.027 +
+  cifar10   pSigLU_2,2 vs LapLU          tail, f''(0) = 1             delta +0.14 pp  p 0.025  Holm 0.101 
+  cifar10   pSigLU vs LapLU_1/2          tail, f''(0) = 2             delta +0.19 pp  p 0.033  Holm 0.101 
+  cifar100  pSigLU_2,2 vs pSigLU         curvature, power-law pair    delta +0.49 pp  p <0.001  Holm <0.001 +
+  cifar100  LapLU vs LapLU_1/2           curvature, exponential pair  delta +0.19 pp  p 0.183  Holm 0.183 
+  cifar100  pSigLU_2,2 vs LapLU          tail, f''(0) = 1             delta +0.61 pp  p <0.001  Holm 0.007 +
+  cifar100  pSigLU vs LapLU_1/2          tail, f''(0) = 2             delta +0.30 pp  p 0.010  Holm 0.052 
+  cifar10   interaction p = 0.600
+  cifar100  interaction p = 0.065
+  cifar10   main effect tail (power law - exponential)   +0.16 +/- 0.21 pp (11 of 15 seeds positive)  p 0.010  Holm 0.012
+  cifar10   main effect curvature (2 - 1)                -0.21 +/- 0.25 pp (3 of 15 seeds positive)  p 0.006  Holm 0.012
+  cifar100  main effect tail (power law - exponential)   +0.45 +/- 0.39 pp (14 of 15 seeds positive)  p <0.001  Holm 0.002
+  cifar100  main effect curvature (2 - 1)                -0.34 +/- 0.33 pp (1 of 15 seeds positive)  p 0.001  Holm 0.004
+====================================================================================================
+TABLE 15  learning-rate sensitivity: mean +/- std (5 seeds) and paired t-test pSigLU - baseline at each learning rate
+  cifar100  pSigLU  lr 0.0005: 65.37 +/- 0.43  lr 0.001: 65.08 +/- 0.24  lr 0.002: 64.01 +/- 0.32   best lr 0.0005
+  cifar100  LapLU   lr 0.0005: 65.46 +/- 0.20  lr 0.001: 65.12 +/- 0.31  lr 0.002: 63.58 +/- 0.43   best lr 0.0005
+  cifar100  GELU    lr 0.0005: 64.99 +/- 0.15  lr 0.001: 64.76 +/- 0.29  lr 0.002: 63.49 +/- 0.24   best lr 0.0005
+  cifar100  ELU     lr 0.0005: 66.37 +/- 0.26  lr 0.001: 66.15 +/- 0.43  lr 0.002: 65.87 +/- 0.30   best lr 0.0005
+  cifar100  ReLU    lr 0.0005: 62.89 +/- 0.31  lr 0.001: 62.86 +/- 0.66  lr 0.002: 61.51 +/- 0.60   best lr 0.0005
+  cifar100  lr 0.0005 pSigLU-LapLU -0.09 (0.679)  pSigLU-GELU +0.38 (0.128)  pSigLU-ELU -0.99 (0.014)  pSigLU-ReLU +2.48 (<0.001)
+  cifar100  lr 0.001  pSigLU-LapLU -0.04 (0.865)  pSigLU-GELU +0.32 (0.124)  pSigLU-ELU -1.07 (0.003)  pSigLU-ReLU +2.22 (<0.001)
+  cifar100  lr 0.002  pSigLU-LapLU +0.42 (0.060)  pSigLU-GELU +0.52 (0.066)  pSigLU-ELU -1.86 (<0.001)  pSigLU-ReLU +2.50 (0.002)
+  cifar10   pSigLU  lr 0.0005: 90.29 +/- 0.29  lr 0.001: 90.72 +/- 0.13  lr 0.002: 90.68 +/- 0.24   best lr 0.001
+  cifar10   LapLU   lr 0.0005: 90.58 +/- 0.19  lr 0.001: 90.65 +/- 0.20  lr 0.002: 90.76 +/- 0.16   best lr 0.002
+  cifar10   GELU    lr 0.0005: 90.44 +/- 0.27  lr 0.001: 90.49 +/- 0.19  lr 0.002: 90.52 +/- 0.26   best lr 0.002
+  cifar10   ELU     lr 0.0005: 90.29 +/- 0.12  lr 0.001: 90.49 +/- 0.07  lr 0.002: 90.60 +/- 0.14   best lr 0.002
+  cifar10   ReLU    lr 0.0005: 89.91 +/- 0.25  lr 0.001: 90.27 +/- 0.21  lr 0.002: 90.02 +/- 0.33   best lr 0.001
+  cifar10   lr 0.0005 pSigLU-LapLU -0.29 (0.142)  pSigLU-GELU -0.15 (0.512)  pSigLU-ELU +0.00 (1.000)  pSigLU-ReLU +0.38 (0.061)
+  cifar10   lr 0.001  pSigLU-LapLU +0.07 (0.631)  pSigLU-GELU +0.23 (0.155)  pSigLU-ELU +0.23 (0.047)  pSigLU-ReLU +0.45 (0.016)
+  cifar10   lr 0.002  pSigLU-LapLU -0.08 (0.535)  pSigLU-GELU +0.16 (0.244)  pSigLU-ELU +0.08 (0.639)  pSigLU-ReLU +0.66 (0.002)
+====================================================================================================
+TABLE 16  compact network without batch normalisation, CIFAR-100: paired t-test pSigLU - baseline, Holm across 4 tests
+  ELU     63.09 +/- 0.34
+  GELU    63.30 +/- 0.37
+  LapLU   62.85 +/- 0.30
+  pSigLU  62.76 +/- 0.33
+  ReLU    57.27 +/- 0.64
+  pSigLU - ELU    -0.33 pp  p 0.007  Holm 0.014 ++
+  pSigLU - GELU   -0.54 pp  p <0.001  Holm <0.001 ++
+  pSigLU - LapLU  -0.08 pp  p 0.393  Holm 0.393 
+  pSigLU - ReLU   +5.49 pp  p <0.001  Holm <0.001 ++
+====================================================================================================
+TABLE 17  Eikonal (circle) learning-rate sensitivity: Wilcoxon signed-rank pSigLU vs baseline at each lr, Holm across 18 tests
+  pSigLU     lr 0.0005  sdf 1.41 +/- 0.22 (x1e-3)   residual 4.36 +/- 1.13 (x1e-4)
+  pSigLU     lr 0.001   sdf 0.93 +/- 0.13 (x1e-3)   residual 1.96 +/- 0.28 (x1e-4)
+  pSigLU     lr 0.002   sdf 0.72 +/- 0.13 (x1e-3)   residual 1.15 +/- 0.20 (x1e-4)
+  LapLU      lr 0.0005  sdf 2.55 +/- 0.71 (x1e-3)   residual 10.00 +/- 2.42 (x1e-4)
+  LapLU      lr 0.001   sdf 1.34 +/- 0.30 (x1e-3)   residual 4.99 +/- 1.51 (x1e-4)
+  LapLU      lr 0.002   sdf 0.94 +/- 0.21 (x1e-3)   residual 2.83 +/- 0.74 (x1e-4)
+  LapLU_1/2  lr 0.0005  sdf 1.29 +/- 0.19 (x1e-3)   residual 3.94 +/- 0.77 (x1e-4)
+  LapLU_1/2  lr 0.001   sdf 0.82 +/- 0.11 (x1e-3)   residual 2.06 +/- 0.49 (x1e-4)
+  LapLU_1/2  lr 0.002   sdf 0.62 +/- 0.08 (x1e-3)   residual 1.17 +/- 0.32 (x1e-4)
+  GELU       lr 0.0005  sdf 1.94 +/- 0.55 (x1e-3)   residual 10.38 +/- 3.07 (x1e-4)
+  GELU       lr 0.001   sdf 1.06 +/- 0.29 (x1e-3)   residual 5.46 +/- 1.46 (x1e-4)
+  GELU       lr 0.002   sdf 0.68 +/- 0.11 (x1e-3)   residual 3.09 +/- 0.65 (x1e-4)
+  lr 0.0005 sdf_mae      pSigLU vs LapLU      ratio 1.81  p 0.002  Holm 0.035 +
+  lr 0.0005 sdf_mae      pSigLU vs LapLU_1/2  ratio 0.92  p 0.064  Holm 0.516 
+  lr 0.0005 sdf_mae      pSigLU vs GELU       ratio 1.37  p 0.006  Holm 0.059 
+  lr 0.0005 eikonal_res  pSigLU vs LapLU      ratio 2.30  p 0.002  Holm 0.035 +
+  lr 0.0005 eikonal_res  pSigLU vs LapLU_1/2  ratio 0.91  p 0.193  Holm 0.967 
+  lr 0.0005 eikonal_res  pSigLU vs GELU       ratio 2.38  p 0.002  Holm 0.035 +
+  lr 0.001  sdf_mae      pSigLU vs LapLU      ratio 1.44  p 0.002  Holm 0.035 +
+  lr 0.001  sdf_mae      pSigLU vs LapLU_1/2  ratio 0.89  p 0.084  Holm 0.588 
+  lr 0.001  sdf_mae      pSigLU vs GELU       ratio 1.14  p 0.275  Holm 1.000 
+  lr 0.001  eikonal_res  pSigLU vs LapLU      ratio 2.54  p 0.002  Holm 0.035 +
+  lr 0.001  eikonal_res  pSigLU vs LapLU_1/2  ratio 1.05  p 0.770  Holm 1.000 
+  lr 0.001  eikonal_res  pSigLU vs GELU       ratio 2.78  p 0.002  Holm 0.035 +
+  lr 0.002  sdf_mae      pSigLU vs LapLU      ratio 1.32  p 0.014  Holm 0.123 
+  lr 0.002  sdf_mae      pSigLU vs LapLU_1/2  ratio 0.87  p 0.105  Holm 0.633 
+  lr 0.002  sdf_mae      pSigLU vs GELU       ratio 0.95  p 0.322  Holm 1.000 
+  lr 0.002  eikonal_res  pSigLU vs LapLU      ratio 2.45  p 0.002  Holm 0.035 +
+  lr 0.002  eikonal_res  pSigLU vs LapLU_1/2  ratio 1.01  p 0.922  Holm 1.000 
+  lr 0.002  eikonal_res  pSigLU vs GELU       ratio 2.68  p 0.002  Holm 0.035 +
+  lr 0.0005 sdf_mae      LapLU_1/2 vs LapLU_1 ratio 0.51  p 0.002
+  lr 0.0005 eikonal_res  LapLU_1/2 vs LapLU_1 ratio 0.39  p 0.002
+  lr 0.001  sdf_mae      LapLU_1/2 vs LapLU_1 ratio 0.62  p 0.002
+  lr 0.001  eikonal_res  LapLU_1/2 vs LapLU_1 ratio 0.41  p 0.002
+  lr 0.002  sdf_mae      LapLU_1/2 vs LapLU_1 ratio 0.66  p 0.004
+  lr 0.002  eikonal_res  LapLU_1/2 vs LapLU_1 ratio 0.41  p 0.002
+====================================================================================================
+markers: ++ / + / * = survives the Holm-Bonferroni correction stated for the table

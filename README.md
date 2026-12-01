@@ -22,9 +22,14 @@ check of every closed-form expression in the manuscript.
 
 ```
 scripts/     experiment scripts (one per benchmark family), the fused-kernel timing
-             microbenchmark, the figure scripts, and verify_closed_forms.py
-results/     raw per-seed result files (CSV) produced by the scripts (27 files,
-             including the three timing CSVs)
+             microbenchmark, the robustness checks (learning rate, normalisation,
+             pre-activation record), the statistics script (stats_paired.py),
+             the figure scripts, and verify_closed_forms.py
+results/     raw per-seed result files (CSV) produced by the scripts (30 files,
+             including the three timing CSVs), the per-epoch histories behind
+             Figures 6 and 7 and the robustness checks (results/history/), the
+             pre-activation record of the Eikonal network (results/preact/),
+             and the output of the statistics script (stats_paired_output.txt)
 figures/     the nine manuscript figures (PNG, 600 dpi)
 ```
 
@@ -113,10 +118,24 @@ python scripts/pSigLU_ResNet18_CIFAR.py --activations laplub05 --outdir results_
 python scripts/psiglu_timing_fused.py --outdir results_timing
 python scripts/psiglu_timing_fused.py --iters 1000 --outdir results_timing_1000
 python scripts/psiglu_timing_fused.py --shape 128 64 32 32 --iters 500 --outdir results_timing_big
+
+# 7. robustness checks added at revision (compact network, CIFAR)
+#    learning-rate sensitivity: 5 activations x 3 peak learning rates x 5 seeds on CIFAR-100 and CIFAR-10   ~63 h
+python scripts/psiglu_lr_sensitivity_CIFAR_e100.py --data-root ./data
+#    the same network without its BatchNorm2d layers: 5 activations x 15 seeds on CIFAR-100                  ~31 h
+python scripts/psiglu_lr_sensitivity_CIFAR_e100.py --data-root ./data --no-bn --lrs 1e-3 --seeds 15 --datasets cifar100
+#    learning-rate sensitivity on the Eikonal equation (circle; pSigLU, LapLU, LapLU b=1/2, GELU x 3 learning rates
+#    x 10 seeds = 120 runs, ~1.7 h) followed by the pre-activation record of the four activations of the two-by-two
+#    design (4 runs, ~4 min); the script imports pSigLU_Eikonal_PINN.py and must stay in the same folder
+python scripts/psiglu_eikonal_lr_and_preact.py --outdir results_eikonal_lr_preact
 ```
 
 The timing script checks every fused variant against the eager implementation
 (forward values and input gradients, TF32 disabled for the check) before timing it.
+The learning-rate script is a copy of the main compact-network script with the
+peak learning rate as an additional loop variable and an optional `--no-bn`
+switch; everything else (model, Adam + cosine schedule, batch size, data
+pipeline, seeds) is identical.
 
 ## Results files
 
@@ -127,12 +146,43 @@ Classification files report `final_acc` and `best_acc`; Sobolev files report
 `sdf_mae`, `eikonal_res` and `surface_err`, plus the sign-free SDF error
 `sdf_mae_signfree` and a `flipped` flag that are not used in the manuscript;
 every file reports the wall-clock `seconds` of the run. The three `timing_fused_*.csv` files hold the median and
-interquartile range (ms) of each kernel variant.
+interquartile range (ms) of each kernel variant. The files of the robustness
+checks, `lr_sensitivity_cifar_5seeds.csv`, `compact_cifar100_nobn_15seeds.csv` and
+`eikonal_circle_lr_sensitivity_10seeds.csv`, carry an extra column `lr` (peak
+learning rate) and, for the two CIFAR files, `batchnorm` (1/0).
 
-Statistics in the manuscript are computed from these files with scipy:
-two-sided paired t-tests matched by seed within a table for accuracies,
-two-sided Mann-Whitney U tests for errors, Holm-Bonferroni correction within
-each table, Welch's t-test for the ResNet-18 tail-index rows (separate jobs).
+`results/preact/` holds the pre-activation record of the Eikonal network (circle,
+seed 0, learning rate 1e-3) for pSigLU_2, pSigLU_2,2, LapLU_1 and LapLU_1/2:
+`preact_summary.csv` (per activation, layer and point set: mean, std, quantiles,
+share of |x| < 0.5, 1, 2), `preact_hist.csv` (histogram counts, bins of 0.1 on
+[-6, 6]) and `preact_pair_differences.csv` (distribution-weighted mean |f'_a - f'_b|
+and |f''_a - f''_b| for the four pairs of the two-by-two design, Table 19).
+
+`results/history/` holds the per-epoch (or per-step) training records that the
+learning-curve panels of the manuscript are drawn from:
+`main_mnist_cifar10_cifar100_history.csv` (Figure 6: test accuracy and training
+loss per epoch, 90 runs x 100 epochs), `sobolev_lambda1_history.csv` (Figure 7a:
+loss, value error and gradient error per logged step), and the histories of the
+two robustness checks.
+
+### Statistics
+
+```
+python scripts/stats_paired.py results
+```
+
+regenerates every p-value of the result tables (Tables 6-10 and 13-17) from the CSV files and writes
+`stats_paired_output.txt` (a copy is kept in `results/`). The tests are those
+stated in Section 4 of the manuscript: a two-sided paired t-test matched by seed
+for accuracies of activations trained in the same job; a two-sided Wilcoxon
+signed-rank test matched by seed for the error metrics of the Sobolev and
+Eikonal tasks (the submitted version used the unpaired Mann-Whitney U test for
+these; the revised version uses the paired test, which is the appropriate one
+because all activations of a table share the same seeds); Welch's t-test for the
+ResNet-18 comparisons that cross training jobs (tail-index rows, scaled variant
+and mirror); and a Holm-Bonferroni correction within each table, or within each
+baseline column where the manuscript says so. The script also computes the two
+main effects and the interaction of the two-by-two design with the seed as block.
 
 ## Figures
 
@@ -143,7 +193,11 @@ python scripts/make_psiglu_figures_all.py <results_root> <extra_root>
 tail-index sweeps (results_2026-10-08_*), as named in the script docstring. The script
 reads the original run folders (checkpoint.jsonl and, for the learning-curve and
 convergence panels, history_long.csv), not the trimmed CSVs in results/; the
-per-epoch histories are not shipped, so those two panels need a re-run. The nine
+per-epoch histories of those two runs are now shipped in `results/history/`; the
+figure script still expects them inside the original run folders, so copy
+`main_mnist_cifar10_cifar100_history.csv` to `results_psiglu_main/history_long.csv`
+and `sobolev_lambda1_history.csv` to `results_psiglu_sobolev_lam1/history_long.csv`
+before running it. The nine
 figures are written to figures/ as Figure*_<name>.png (600 dpi) with matching PDFs.
 `scripts/plot_curves.py` plots learning curves from a run folder and also needs
 history_long.csv.
